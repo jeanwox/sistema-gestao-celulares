@@ -5,7 +5,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 // Importa o Prisma Client gerado
-import { PrismaClient } from "./generated/prisma/client.js";
+import { PrismaClient } from "../../generated/prisma/client.ts";
 
 // Cria o adaptador de conexão
 const adapter = new PrismaPg({

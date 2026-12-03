@@ -4,10 +4,127 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  importFileExtension = "ts"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+// Enums
+enum CondicaoCelular {
+  NOVO
+  SEMI_NOVO
+}
+
+enum MarcaCelular {
+  SAMSUNG
+  MOTOROLA
+  APPLE
+  XIAOMI
+  REALME
+}
+
+enum ArmazenamentoCelular {
+  GB32
+  GB64
+  GB128
+  GB256
+  GB512
+  TB1
+}
+
+enum StatusItemVenda {
+  VENDIDO
+  DEVOLVIDO
+  CANCELADO
+}
+
+// models
+model Cliente {
+  id       Int    @id @default(autoincrement())
+  nome     String @db.VarChar(150)
+  telefone String @db.VarChar(20)
+  cpf      String @unique @db.VarChar(11)
+  endereco String @db.VarChar(255)
+
+  vendas Venda[]
+}
+
+model Celular {
+  id            Int                  @id @default(autoincrement())
+  imei          String               @unique @db.VarChar(15)
+  condicao      CondicaoCelular
+  dataCompra    DateTime             @db.Date
+  valorCompra   Decimal              @db.Decimal(10, 2)
+  marca         MarcaCelular
+  modelo        String               @db.VarChar(100)
+  armazenamento ArmazenamentoCelular
+
+  despesas    Despesa[]
+  componentes CelularComponente[]
+  itensVenda  ItemVenda[]
+}
+
+model Despesa {
+  id          Int      @id @default(autoincrement())
+  celularId   Int
+  descricao   String   @db.VarChar(255)
+  valor       Decimal  @db.Decimal(10, 2)
+  dataDespesa DateTime @db.Date
+
+  celular Celular @relation(fields: [celularId], references: [id], onDelete: Restrict)
+
+  @@index([celularId])
+}
+
+model Componente {
+  id   Int    @id @default(autoincrement())
+  nome String @unique @db.VarChar(30)
+
+  celulares CelularComponente[]
+}
+
+model CelularComponente {
+  id             Int      @id @default(autoincrement())
+  celularId      Int
+  componenteId   Int
+  descricaoOutro String?  @db.VarChar(255)
+  dataTroca      DateTime @db.Date
+
+  celular    Celular    @relation(fields: [celularId], references: [id], onDelete: Restrict)
+  componente Componente @relation(fields: [componenteId], references: [id], onDelete: Restrict)
+
+  @@index([celularId])
+  @@index([componenteId])
+}
+
+model Venda {
+  id        Int      @id @default(autoincrement())
+  clienteId Int
+  dataVenda DateTime @default(now()) @db.Timestamp(3)
+
+  cliente Cliente     @relation(fields: [clienteId], references: [id], onDelete: Restrict)
+  itens   ItemVenda[]
+
+  @@index([clienteId])
+}
+
+model ItemVenda {
+  id              Int             @id @default(autoincrement())
+  vendaId         Int
+  celularId       Int
+  valorVenda      Decimal         @db.Decimal(10, 2)
+  garantiaMeses   Int             @db.SmallInt
+  status          StatusItemVenda @default(VENDIDO)
+  dataDevolucao   DateTime?       @db.Timestamp(3)
+  motivoDevolucao String?         @db.VarChar(255)
+
+  venda   Venda   @relation(fields: [vendaId], references: [id], onDelete: Restrict)
+  celular Celular @relation(fields: [celularId], references: [id], onDelete: Restrict)
+
+  @@index([vendaId])
+  @@index([celularId])
 }
