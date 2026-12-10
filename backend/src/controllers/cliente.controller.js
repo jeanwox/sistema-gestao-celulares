@@ -3,7 +3,8 @@ import {
     criarCliente,
     listarClientes,
     buscarClientePorId,
-    atualizarCliente
+    atualizarCliente,
+    excluirCliente
 } from "../services/cliente.service.js";
 
 export async function cadastrarCliente(req, res) {
@@ -84,6 +85,37 @@ export async function atualizarClienteController(req, res) {
 
         return res.status(500).json({
             message: "Erro interno ao atualizar cliente."
+        });
+    }
+}
+
+export async function excluirClienteController(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        await excluirCliente(id);
+
+        return res.status(200).json({
+            message: "Cliente excluído com sucesso!"
+        });
+
+    } catch (error) {
+        if (error.code === "P2025") {
+            return res.status(404).json({
+                message: "Cliente não encontrado."
+            });
+        }
+
+        if (error.code === "P2003") {
+            return res.status(409).json({
+                message: "Não é possível excluir este cliente porque existem registros relacionados."
+            });
+        }
+
+        console.error("Erro ao excluir cliente:", error);
+
+        return res.status(500).json({
+            message: "Erro interno ao excluir cliente."
         });
     }
 }

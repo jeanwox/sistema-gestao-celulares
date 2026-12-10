@@ -44,3 +44,11 @@ export async function atualizarCliente(id, dados) {
         }
     });
 }
+
+export async function excluirCliente(id) {
+    return await prisma.cliente.delete({
+        where: {
+            id
+        }
+    })
+}
