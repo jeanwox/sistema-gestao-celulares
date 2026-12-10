@@ -17,6 +17,12 @@ export async function cadastrarCliente(req, res) {
         });
 
     } catch (error) {
+        if (error.code === "P2002") {
+            return res.status(409).json({
+                message: "Este CPF já está cadastrado."
+            })
+        }
+
         console.error("Erro ao cadastrar cliente:", error);
 
         return res.status(500).json({
@@ -78,6 +84,12 @@ export async function atualizarClienteController(req, res) {
         if (error.code === "P2025") {
             return res.status(404).json({
                 message: "Cliente não encontrado"
+            });
+        }
+
+        if (error.code === "P2002") {
+            return res.status(409).json({
+                message: "Este CPF já está cadastrado."
             });
         }
 
