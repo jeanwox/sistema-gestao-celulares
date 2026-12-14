@@ -4,6 +4,7 @@ import prisma from "./config/prisma.js";
 import { error } from "node:console";
 
 import clienteRoutes from "./routes/cliente.routes.js";
+import celularRoutes from "./routes/celular.routes.js";
 
 const app = express();
 
@@ -12,6 +13,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 app.use("/api/clientes", clienteRoutes);
+app.use("/api/celulares", celularRoutes);
 
 app.get("/health", (req,res) => {
     res.status(200).json({
