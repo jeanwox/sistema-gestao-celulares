@@ -44,7 +44,7 @@ export async function buscarCelulares(req, res) {
         console.error("Erro ao listar celulares:", error);
 
         return res.status(500).json({
-            mensage: "Erro interno ao listar celulares."
+            message: "Erro interno ao listar celulares."
         })
     }
 }

@@ -3,8 +3,10 @@ import "dotenv/config";
 import prisma from "./config/prisma.js";
 import { error } from "node:console";
 
+// import das rotas
 import clienteRoutes from "./routes/cliente.routes.js";
 import celularRoutes from "./routes/celular.routes.js";
+import despesaRoutes from "./routes/despesa.routes.js";
 
 const app = express();
 
@@ -14,6 +16,7 @@ app.use(express.json());
 
 app.use("/api/clientes", clienteRoutes);
 app.use("/api/celulares", celularRoutes);
+app.use("/api/despesas", despesaRoutes);
 
 app.get("/health", (req,res) => {
     res.status(200).json({
