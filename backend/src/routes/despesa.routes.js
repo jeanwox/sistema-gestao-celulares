@@ -8,7 +8,7 @@ import {
     excluirDespesaController
 } from "../controllers/despesa.controller.js";
 
-import { validarDados } from "../middlewares/validarDados.js"
+import { validarDados } from "../middlewares/validarDados.js";
 import { 
     criarDespesaSchema,
     atualizarDespesaSchema
