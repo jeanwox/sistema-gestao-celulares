@@ -1,7 +1,6 @@
 import express from "express";
 import "dotenv/config";
 import prisma from "./config/prisma.js";
-import { error } from "node:console";
 
 // import das rotas
 import clienteRoutes from "./routes/cliente.routes.js";
@@ -40,7 +39,7 @@ app.get("/health/database", async (req, res) => {
         });
 
     } catch (erro) {
-        console.error("Erro ao consultar o banco:", error);
+        console.error("Erro ao consultar o banco:", erro);
 
         res.status(500).json({
             status: "ERROR",
