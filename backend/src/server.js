@@ -11,6 +11,7 @@ import componenteRoutes from "./routes/componente.routes.js";
 import celularComponenteRoutes from "./routes/celularComponente.routes.js";
 import vendaRoutes from "./routes/venda.routes.js";
 import itemVendaRoutes from "./routes/itemVenda.routes.js";
+import garantiaRoutes from "./routes/garantia.routes.js";
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/componentes", componenteRoutes);
 app.use("/api/celulares", celularComponenteRoutes);
 app.use("/api/vendas", vendaRoutes);
 app.use("/api/itens-venda", itemVendaRoutes);
+app.use("/api/garantias", garantiaRoutes);
 
 // Health check da API
 app.get("/health", (req, res) => {
