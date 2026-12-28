@@ -1,4 +1,6 @@
-import { consultarDashboard } from "../services/relatorio.service.js";
+import { consultarDashboard,
+    consultarRelatorioVendas
+ } from "../services/relatorio.service.js";
 
 // Consultar os indicadores gerais do dashboard
 export async function consultarDashboardController(req, res) {
@@ -15,6 +17,26 @@ export async function consultarDashboardController(req, res) {
 
         return res.status(500).json({
             message: "Erro interno ao consultar dashboard."
+        });
+    }
+}
+
+
+ // Consultar relatório geral de vendas
+export async function consultarRelatorioVendasController(req, res) {
+    try {
+        const relatorio = await consultarRelatorioVendas();
+
+        return res.status(200).json({
+            message: "Relatório de vendas consultado com sucesso.",
+            data: relatorio
+        });
+
+    } catch (erro) {
+        console.error("Erro ao consultar relatório de vendas:", erro);
+
+        return res.status(500).json({
+            message: "Erro interno ao consultar relatório de vendas."
         });
     }
 }

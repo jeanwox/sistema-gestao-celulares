@@ -1,4 +1,3 @@
-
 import prisma from "../config/prisma.js";
 
 // Arredonda valores monetários para duas casas decimais
@@ -112,5 +111,80 @@ export async function consultarDashboard() {
         estoque: {
             quantidadeCelularesDisponiveis
         }
+    };
+}
+
+// Consultar relatório geral de vendas
+export async function consultarRelatorioVendas() {
+    const vendas = await prisma.venda.findMany({
+        where: {
+            itens: {
+                some: {
+                    status: "VENDIDO"
+                }
+            }
+        },
+
+        include: {
+            cliente: {
+                select: {
+                    id: true,
+                    nome: true,
+                    telefone: true
+                }
+            },
+
+            itens: {
+                where: {
+                    status: "VENDIDO"
+                },
+
+                include: {
+                    celular: {
+                        select: {
+                            id: true,
+                            imei: true,
+                            marca: true,
+                            modelo: true,
+                            armazenamento: true,
+                            condicao: true
+                        }
+                    }
+                }
+            }
+        },
+
+        orderBy: {
+            dataVenda: "desc"
+        }
+    });
+
+    const quantidadeVendas = vendas.length;
+
+    const quantidadeItensVendidos = vendas.reduce(
+        (total, venda) => total + venda.itens.length,
+        0
+    );
+
+    const faturamento = vendas.reduce(
+        (total, venda) => {
+            return total + venda.itens.reduce(
+                (subtotal, item) => {
+                    return subtotal + Number(item.valorVenda);
+                },
+                0
+            );
+        },
+        0
+    );
+
+    return {
+        resumo: {
+            quantidadeVendas,
+            quantidadeItensVendidos,
+            faturamento: Number(faturamento.toFixed(2))
+        },
+
+        vendas
     };
 }
