@@ -2,7 +2,8 @@ import { Router } from "express";
 
 import {
     consultarDashboardController,
-    consultarRelatorioVendasController
+    consultarRelatorioVendasController,
+    consultarRelatorioEstoqueController
 } from "../controllers/relatorio.controller.js";
 
 const router = Router();
@@ -12,5 +13,8 @@ router.get("/dashboard", consultarDashboardController);
 
 // Consultar relatório geral de vendas
 router.get("/vendas", consultarRelatorioVendasController);
+
+// Consultar relatório geral de estoque
+router.get("/estoque", consultarRelatorioEstoqueController);
 
 export default router;

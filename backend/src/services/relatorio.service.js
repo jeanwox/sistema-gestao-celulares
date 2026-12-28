@@ -188,3 +188,56 @@ export async function consultarRelatorioVendas() {
         vendas
     };
 }
+
+ // Consultar relatório geral de estoque
+export async function consultarRelatorioEstoque() {
+    const celulares = await prisma.celular.findMany({
+        where: {
+            itensVenda: {
+                none: {
+                    status: "VENDIDO"
+                }
+            }
+        },
+        select: {
+            id: true,
+            marca: true,
+            modelo: true,
+            armazenamento: true,
+            condicao: true
+        },
+        orderBy: {
+            id: "asc"
+        }
+    });
+
+    // Agrupar os celulares por uma propriedade
+    function agruparPor(propriedade) {
+        const agrupamento = celulares.reduce((resultado, celular) => {
+            const chave = celular[propriedade];
+
+            resultado[chave] = (resultado[chave] || 0) + 1;
+
+            return resultado;
+        }, {});
+
+        return Object.entries(agrupamento).map(([nome, quantidade]) => ({
+            nome,
+            quantidade
+        }));
+    }
+
+    return {
+        resumo: {
+            totalDisponivel: celulares.length
+        },
+
+        distribuicao: {
+            porMarca: agruparPor("marca"),
+            porCondicao: agruparPor("condicao"),
+            porArmazenamento: agruparPor("armazenamento")
+        },
+
+        celulares
+    };
+}
