@@ -241,3 +241,39 @@ export async function consultarRelatorioEstoque() {
         celulares
     };
 }
+
+// Consultar relatório geral de despesas
+export async function consultarRelatorioDespesas() {
+    const despesas = await prisma.despesa.findMany({
+        include: {
+            celular: {
+                select: {
+                    id: true,
+                    marca: true,
+                    modelo: true
+                }
+            }
+        },
+
+        orderBy: {
+            dataDespesa: "desc"
+        }
+    });
+
+    // Calcular o total acumulado das despesas
+    const totalDespesas = despesas.reduce(
+        (total, despesa) => {
+            return total + Number(despesa.valor);
+        },
+        0
+    );
+
+    return {
+        resumo: {
+            quantidadeDespesas: despesas.length,
+            totalDespesas: Number(totalDespesas.toFixed(2))
+        },
+
+        despesas
+    };
+}
