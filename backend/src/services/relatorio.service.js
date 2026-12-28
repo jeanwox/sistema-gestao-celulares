@@ -277,3 +277,49 @@ export async function consultarRelatorioDespesas() {
         despesas
     };
 }
+
+ // Consultar relatório geral de devoluções
+export async function consultarRelatorioDevolucoes() {
+    const devolucoes = await prisma.itemVenda.findMany({
+        where: {
+            status: "DEVOLVIDO"
+        },
+
+        include: {
+            venda: {
+                select: {
+                    id: true,
+                    cliente: {
+                        select: {
+                            id: true,
+                            nome: true,
+                            telefone: true
+                        }
+                    }
+                }
+            },
+
+            celular: {
+                select: {
+                    id: true,
+                    imei: true,
+                    marca: true,
+                    modelo: true,
+                    armazenamento: true
+                }
+            }
+        },
+
+        orderBy: {
+            dataDevolucao: "desc"
+        }
+    });
+
+    return {
+        resumo: {
+            quantidadeDevolucoes: devolucoes.length
+        },
+
+        devolucoes
+    };
+}

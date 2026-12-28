@@ -4,7 +4,8 @@ import {
     consultarDashboardController,
     consultarRelatorioVendasController,
     consultarRelatorioEstoqueController,
-    consultarRelatorioDespesasController
+    consultarRelatorioDespesasController,
+    consultarRelatorioDevolucoesController
 } from "../controllers/relatorio.controller.js";
 
 const router = Router();
@@ -20,5 +21,8 @@ router.get("/estoque", consultarRelatorioEstoqueController);
 
 // Consultar relatório geral de despesas
 router.get("/despesas", consultarRelatorioDespesasController);
+
+// Consultar relatório geral de devoluções
+router.get("/devolucoes", consultarRelatorioDevolucoesController);
 
 export default router;
