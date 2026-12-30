@@ -164,10 +164,10 @@ Após configurar a conexão, execute as migrations do Prisma conforme os comando
 
 - [x] Finalizar a modelagem e as migrations do banco de dados.
 - [x] Implementar a conexão com o PostgreSQL.
-- [ ] Desenvolver as operações CRUD dos recursos.
+- [x] Desenvolver as operações CRUD dos recursos.
 - [ ] Implementar autenticação e autorização.
-- [ ] Desenvolver o gerenciamento de vendas e devoluções.
-- [ ] Implementar o controle de garantias.
+- [x] Desenvolver o gerenciamento de vendas e devoluções.
+- [x] Implementar o controle de garantias.
 - [ ] Desenvolver indicadores e consultas financeiras.
 - [ ] Desenvolver a interface frontend.
 - [ ] Realizar testes e validações da aplicação.
